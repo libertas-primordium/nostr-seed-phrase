@@ -1,0 +1,19 @@
+[package]
+name = "nostr-seed-phrase"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+license = "MIT"
+description = "Encode one Nostr private key as a 24-word backup phrase"
+
+[[bin]]
+name = "nostr-seed"
+path = "src/main.rs"
+
+[dependencies]
+bech32 = { version = "0.12.0", default-features = false, features = ["std"] }
+bip39 = { version = "2.2.2", default-features = false, features = ["zeroize"] }
+rpassword = "7.5.4"
+secp256k1 = { version = "0.31.1", default-features = false, features = ["std"] }
+zeroize = { version = "1.9.0", default-features = false, features = ["alloc", "derive"] }
